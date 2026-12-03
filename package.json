@@ -1,0 +1,29 @@
+{
+  "name": "litera-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small CRM for a print shop: clients, orders, invoices as PDF",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node lib/seed.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pdfkit": "0.20.2",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/pdfkit": "0.17.7",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
