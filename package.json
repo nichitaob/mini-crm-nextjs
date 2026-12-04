@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "demo:build": "vite build --config demo/vite.config.mjs",
     "start": "next start",
     "seed": "node lib/seed.ts",
     "test": "node --test",
@@ -24,6 +25,8 @@
     "@types/pdfkit": "0.17.7",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "typescript": "7.0.2"
+    "sql.js": "1.14.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
   }
 }

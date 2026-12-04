@@ -2,20 +2,19 @@
 
 import { useActionState, useState } from "react";
 
-import type { Dict, Lang } from "@/lib/i18n.ts";
-
-import { createOrderAction } from "../../actions.ts";
+import type { Dict, Lang } from "@/lib/translations.ts";
 
 interface Row { key: number; description: string; qty: string; price: string }
 
 let nextKey = 1;
 
-export function OrderForm({ clients, clientId, t, locale, lang }: {
+export function OrderForm({ clients, clientId, t, locale, lang, createOrderAction }: {
   clients: { id: number; label: string }[];
   clientId?: number;
   t: Dict["newOrder"];
   locale: string;
   lang: Lang;
+  createOrderAction: (error: string | null, form: FormData) => Promise<string | null>;
 }) {
   const [error, action, pending] = useActionState(createOrderAction, null);
   const [rows, setRows] = useState<Row[]>([{ key: 0, description: "", qty: "1", price: "" }]);

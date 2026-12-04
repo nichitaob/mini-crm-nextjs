@@ -3,6 +3,8 @@
 A small CRM for a print shop: clients, orders that move from *new* to *paid*, invoices as PDF, and a
 dashboard with this month's income, unpaid work and late orders.
 
+**Live demo:** [nichitaob.github.io/mini-crm-nextjs](https://nichitaob.github.io/mini-crm-nextjs/) (the same screens and SQL running in your browser on sample data: add a client, create an order, move it to paid, download the invoice PDF).
+
 ![Dashboard](docs/dashboard-en.png)
 
 ## Features

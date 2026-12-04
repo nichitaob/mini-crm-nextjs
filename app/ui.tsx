@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import type { Order, Status } from "@/lib/db.ts";
-import { date, money, type Dict, type Lang } from "@/lib/i18n.ts";
+import type { Order, Status } from "@/lib/queries.ts";
+import { date, money, type Dict, type Lang } from "@/lib/translations.ts";
 
 export function Badge({ status, t }: { status: Status; t: Dict }) {
   return <span className={`badge s-${status}`}>{t.status[status]}</span>;

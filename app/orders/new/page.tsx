@@ -1,8 +1,9 @@
 import { requireStaff } from "@/lib/auth.ts";
-import { db, listClients } from "@/lib/db.ts";
+import { db } from "@/lib/db.ts";
 import { getDict } from "@/lib/i18n.ts";
 
-import { OrderForm } from "./OrderForm.tsx";
+import { createOrderAction } from "../../actions.ts";
+import { NewOrderView } from "../../views.tsx";
 
 export const dynamic = "force-dynamic";
 
@@ -10,11 +11,5 @@ export default async function NewOrder({ searchParams }: { searchParams: Promise
   await requireStaff();
   const { lang, t } = await getDict();
   const { client } = await searchParams;
-  const clients = listClients(db()).map((c) => ({ id: c.id, label: c.company ? `${c.company} (${c.name})` : c.name }));
-  return (
-    <>
-      <h1>{t.newOrder.title}</h1>
-      <OrderForm clients={clients} clientId={Number(client) || undefined} t={t.newOrder} locale={t.money.locale} lang={lang} />
-    </>
-  );
+  return <NewOrderView database={db()} lang={lang} t={t} clientId={Number(client) || undefined} createOrderAction={createOrderAction} />;
 }
